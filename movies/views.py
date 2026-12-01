@@ -3,10 +3,16 @@ from django.contrib.auth.decorators import login_required
 from .forms import MovieForm
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth import login
+from .models import Movie
 
-
+@login_required
 def dashboard(request):
-    return render(request, 'movies/dashboard.html')
+    movies = Movie.objects.filter(user=request.user)
+
+    return render(request, 'movies/dashboard.html', {
+        'movies': movies
+    })
+        
 
 
 def add_movie(request):

@@ -9,13 +9,26 @@
 
     <hr>
 
-    <h2>My Movie Diary</h2>
+    <h1>My Movie Diary</h1>
 
     <p>Welcome to your personal movie diary!</p>
 
-    <h3>My Movies</h3>
+    <h2>My Movies</h2>
 
-    <p>No movies added.</p>
+    {% for movie in movies %}
+        <h3>{{ movie.title }}</h3>
+        <p>Rating: {{ movie.rating }}/10</p>
+        <p>Watched: {{ movie.date_watched }}</movie></p>
+        <hr>
+
+        {% empty %}
+
+        <p> No movies added yet </p>
+
+        {% endfor %}
+
+
+
 
 <form action= "{% url 'add_movie' %}" method ="get">
     <button type="submit">Add Movie</button>
