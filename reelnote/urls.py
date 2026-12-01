@@ -22,4 +22,5 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.dashboard, name='dashboard'),
     path('add/', views.add_movie, name='add_movie'),
+    path('accounts/register/', views.registration, name='register')
 ]

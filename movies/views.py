@@ -32,4 +32,4 @@ def registration(request):
     else:
         form = UserCreationForm()
 
-    return render(request, 'registration/register.html', {'form': form})
+    return render(request, 'registration/registration.html', {'form': form})
