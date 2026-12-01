@@ -5,6 +5,22 @@
 <body>
     <h1>ReelNote</h1>
 
+
+    <form action="{% url 'logout' %}" method="post">
+        {% csrf_token %}
+        <button type="submit">Log Out</button>
+
+
+</form>
+
+
+
+<p>A Journal For Every Film</p>
+<hr>
+<h2>My Movie Diary</h2>
+
+
+
     <p><em> A Journal For Every Film</em></p>
 
     <hr>
