@@ -24,4 +24,5 @@ urlpatterns = [
     path('add/', views.add_movie, name='add_movie'),
     path('accounts/', include('django.contrib.auth.urls')),
     path('accounts/registration/', views.registration, name='register'),
+    path('movies/<int:movie_id>/', views.movie_details, name='movie_details'),
 ]

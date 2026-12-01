@@ -1,4 +1,4 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from .forms import MovieForm
 from django.contrib.auth.forms import UserCreationForm
@@ -41,3 +41,15 @@ def registration(request):
         form = UserCreationForm()
 
     return render(request, 'registration/registration.html', {'form': form})
+
+
+
+@login_required
+def movie_details(request, movie_id):
+    movie = get_object_or_404(
+    Movie,
+    id=movie_id,
+    user=request.user
+    )
+
+    return render(request, 'movies/movie_details.html', {'movie': movie})

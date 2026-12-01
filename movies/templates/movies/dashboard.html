@@ -14,13 +14,6 @@
 </form>
 
 
-
-<p>A Journal For Every Film</p>
-<hr>
-<h2>My Movie Diary</h2>
-
-
-
     <p><em> A Journal For Every Film</em></p>
 
     <hr>
@@ -32,7 +25,11 @@
     <h2>My Movies</h2>
 
     {% for movie in movies %}
-        <h3>{{ movie.title }}</h3>
+        <h3>
+        <a href="{% url 'movie_details' movie.id %}">
+            {{ movie.title }}
+        </a>
+        </h3>
         <p>Rating: {{ movie.rating }}/10</p>
         <p>Watched: {{ movie.date_watched }}</movie></p>
         <hr>
