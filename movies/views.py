@@ -53,3 +53,17 @@ def movie_details(request, movie_id):
     )
 
     return render(request, 'movies/movie_details.html', {'movie': movie})
+
+@login_required
+def edit_movie(request, movie_id):
+    movie = get_object_or_404(Movie, id=movie_id, user=request.user)
+    form = MovieForm(instance=movie)
+
+    if request.method == 'POST':
+        form = MovieForm(instance=movie, data=request.POST)
+
+        if form.is_valid():
+            form.save()
+            return redirect('movie_details', movie_id=movie.id)
+
+    return render(request, 'movies/edit_movie.html', {'form': form, 'movie': movie})

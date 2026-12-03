@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+
+<head>
+
+    <title>Edit Movie - ReelNote</title>
+
+</head>
+
+<body>
+
+
+    <h1>ReelNote</h1>
+    <hr>
+
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit">Save Changes</button>
+
+    </form>
+
+
+    <p>
+
+    <form action="{% url 'movie_details' movie.id %}" method="get">
+        <button type="submit">Back to Movie Details</button>
+
+</form>
+
+        </a>
+
+
+    </p>
+</body>
+</html>

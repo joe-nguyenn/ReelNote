@@ -1,11 +1,21 @@
 <!DOCTYPE html>
 
+
+
 <head>
     <title>{{ movie.title }} - ReelNote</title>
+
+
 </head>
+
+
 <body>
     <h1>ReelNote</h1>
     <hr>
+    
+<form action="{% url 'edit_movie' movie.id %}" method="get">
+    <button type="submit">Edit Movie</button>
+</form>
 
 
     <h2>{{ movie.title }}</h2>
@@ -24,6 +34,8 @@
 
     <form action="{% url 'dashboard' %}" method="get">
         <button type="submit">Back to My Movie Diary</button>
+
+
     </form>
 </body>
 </html>
