@@ -26,4 +26,5 @@ urlpatterns = [
     path('accounts/registration/', views.registration, name='register'),
     path('movies/<int:movie_id>/', views.movie_details, name='movie_details'),
     path('movies/<int:movie_id>/edit/', views.edit_movie, name='edit_movie'),
+    path('movies/<int:movie_id>/delete/', views.delete_movie, name='delete_movie'),
 ]

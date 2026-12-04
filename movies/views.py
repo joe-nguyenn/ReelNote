@@ -4,6 +4,7 @@ from .forms import MovieForm
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth import login
 from .models import Movie
+from django.views.decorators.http import require_POST
 
 @login_required
 def dashboard(request):
@@ -67,3 +68,13 @@ def edit_movie(request, movie_id):
             return redirect('movie_details', movie_id=movie.id)
 
     return render(request, 'movies/edit_movie.html', {'form': form, 'movie': movie})
+
+
+
+@login_required
+@require_POST
+def delete_movie(request, movie_id):
+    movie = get_object_or_404(Movie, id=movie_id, user=request.user)
+    movie.delete() 
+    return redirect('dashboard')
+
