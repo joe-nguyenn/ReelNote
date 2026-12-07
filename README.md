@@ -4,7 +4,11 @@ ReelNote is a personal movie journal designed for movie lovers who want a simple
 
 Whether it's a movie watched yesterday or years ago, ReelNote provides an organized space for users to revisit their viewing history and reflect on their experiences. ReelNote makes it easy for movie lovers to remember the movies they've watched and how they felt about them. 
 
-# Installation
+# Live Deployment
+
+You can access ReelNote here: https://reelnote.onrender.com/
+
+# Local Installation
 
 **1. Clone the Repository**
 
@@ -12,19 +16,20 @@ Whether it's a movie watched yesterday or years ago, ReelNote provides an organi
 git clone https://github.com/joe-nguyenn/ReelNote.git
 ```
 
+
 **2. Navigate to the Project Directory**
 
 ```bash
 cd ReelNote
 ```
 
-**3. Install Django**
+**3. Install the required dependencies**
 
 ```bash
-python -m pip install django
+python -m pip install -r requirements.txt
 ```
 
-**4. Set Up the Database**
+**4. Set up the database**
 
 ```bash
 python manage.py migrate
