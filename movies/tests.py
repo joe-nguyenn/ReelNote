@@ -1,4 +1,4 @@
-from django.test import TestCase
+from django.test import TestCase, Client
 from django.contrib.auth.models import User
 from django.urls import reverse
 from .models import Movie
@@ -179,3 +179,22 @@ class MovieWorkflowTests(TestCase):
                 title='The Godfather'
             ).exists()
         )
+
+
+    def test_delete_movie_without_csrf_token(self):
+        movie = Movie.objects.create(
+            user=self.user,
+            title='The Godfather',
+            date_watched=date(2026, 3, 15),
+            rating=10,
+            review='awesome movie'
+        )
+
+        client = Client(enforce_csrf_checks=True)
+        client.force_login(self.user)
+
+        url = reverse('delete_movie', args=[movie.id])
+        response = client.post(url)
+
+        self.assertEqual(response.status_code, 403)
+        self.assertTrue(Movie.objects.filter(id=movie.id).exists())
