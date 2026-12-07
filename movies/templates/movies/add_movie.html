@@ -1,13 +1,17 @@
+{% load static %}
 <!DOCTYPE html>
 <head>
 
     <title>Add Movie - ReelNote</title>
-    
+    <link rel="stylesheet" href="{% static 'movies/style.css' %}">
+
 </head>
 <body>
     <h1>ReelNote</h1>
 
     <hr>
+
+    <div class="form-card">
 
     <h2>Add Movie</h2>
 
@@ -25,5 +29,6 @@
     <button type="submit">Back to My Movie Diary</button>
 </form>
 
+</div>
 </body>
 </html>

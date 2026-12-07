@@ -1,9 +1,14 @@
+{% load static %}
 <!DOCTYPE html>
 <head>
     <title>ReelNote - My Movie Diary</title>
+    <link rel="stylesheet" href="{% static 'movies/style.css' %}">
+
 </head>
 <body>
     <h1>ReelNote</h1>
+
+    <p class="tagline"><em>A Journal For Every Film</em></p>
 
 
     <form action="{% url 'logout' %}" method="post">
@@ -13,25 +18,19 @@
 
 </form>
 
-
-    <p><em> A Journal For Every Film</em></p>
-
     <hr>
 
-    <h1>My Movie Diary</h1>
-
-    <p>Welcome to your personal movie diary!</p>
-
-    <h2>My Movies</h2>
-
     {% for movie in movies %}
-        <h3>
+        <div class="movie-card">
         <a href="{% url 'movie_details' movie.id %}">
             {{ movie.title }}
         </a>
         </h3>
         <p>Rating: {{ movie.rating }}/10</p>
         <p>Watched: {{ movie.date_watched }}</movie></p>
+
+
+    </div>
         <hr>
 
         {% empty %}

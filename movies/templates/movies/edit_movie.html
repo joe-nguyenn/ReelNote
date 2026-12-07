@@ -1,8 +1,10 @@
+{% load static %}
 <!DOCTYPE html>
 
 <head>
 
     <title>Edit Movie - ReelNote</title>
+    <link rel="stylesheet" href="{% static 'movies/style.css' %}">
 
 </head>
 
@@ -10,8 +12,9 @@
 
 
     <h1>ReelNote</h1>
+    <div class="form-card">
     <hr>
-
+    <h2>Edit Movie</h2>
 
     <form method="POST">
         {% csrf_token %}
@@ -33,5 +36,7 @@
 
 
     </p>
+
+</div>
 </body>
 </html>
