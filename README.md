@@ -7,6 +7,7 @@ Whether it's a movie watched yesterday or years ago, ReelNote provides an organi
 # Live Deployment
 
 You can access ReelNote here: https://reelnote.onrender.com/
+NOTE: Since ReelNote uses Render's free hosting service, the website may take a little longer to load. Once loaded, you should be redirected to the login page. 
 
 # Local Installation
 
