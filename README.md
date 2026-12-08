@@ -59,7 +59,7 @@ See [Project Documentation](docs/README.md) for more details.
 
 # Testing
 
-ReelNote includes 10 authomated Django tests covering authentication, authorization, movie management, input validation, and CSRF protection.
+ReelNote includes 10 automated Django tests covering authentication, authorization, movie management, input validation, and CSRF protection.
 
 For detailed test results and evidence, see the [Testing Documentation](docs/testing.md)
 
