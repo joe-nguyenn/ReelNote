@@ -51,6 +51,18 @@ http://127.0.0.1:8000/
 
 To stop the server, press `Ctrl + C` in the terminal.
 
+# Project Documentation
+
+The following documentation includes the C4 diagrams, Mockup, and User/Misuser Stories
+
+See [Project Documentation](docs/README.md) for more details.
+
+# Testing
+
+ReelNote includes 10 authomated Django tests covering authentication, authorization, movie management, input validation, and CSRF protection.
+
+For detailed test results and evidence, see the [Testing Documentation](docs/testing.md)
+
 # License
 
 ReelNote is licensed under the MIT [LICENSE](LICENSE).
